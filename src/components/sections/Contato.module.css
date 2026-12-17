@@ -1,0 +1,339 @@
+/* =========================================================
+   Contato — formulário + simulador + informações, fundo claro
+   ========================================================= */
+
+.contato {
+  position: relative;
+  background: var(--color-lilac-white);
+  color: var(--text-on-light);
+  padding-block: var(--space-9);
+  overflow: hidden;
+}
+
+.contato::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--gradient-brand);
+  opacity: 0.45;
+}
+
+.contato::after {
+  content: '';
+  position: absolute;
+  bottom: -220px;
+  left: -220px;
+  width: 540px;
+  height: 540px;
+  border-radius: 50%;
+  background: var(--gradient-brand);
+  opacity: 0.06;
+  filter: blur(90px);
+  pointer-events: none;
+}
+
+/* Grid assimétrico */
+.inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+
+/* ---------- Coluna esquerda ---------- */
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--color-violet);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: var(--gradient-brand);
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  letter-spacing: var(--ls-tight);
+  line-height: var(--lh-heading);
+  color: var(--text-on-light);
+}
+
+.titleAccent {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lead {
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-body);
+  color: var(--text-on-light-muted);
+  max-width: 48ch;
+}
+
+/* Bloco de contato/redes (espaço reservado) */
+.contactInfo {
+  margin-top: var(--space-4);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-dark-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.contactLabel {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--color-violet);
+}
+
+.contactPlaceholder {
+  font-size: 0.95rem;
+  color: var(--text-on-light-muted);
+  line-height: 1.5;
+}
+
+/* ---------- Coluna direita: formulário ---------- */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-7);
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--color-dark-border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.fieldRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+}
+
+.label {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-on-light);
+  letter-spacing: 0.01em;
+}
+
+.required {
+  color: var(--color-violet);
+  margin-left: 2px;
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text-on-light);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--color-dark-border);
+  border-radius: var(--radius-sm);
+  transition:
+    border-color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out),
+    background-color var(--dur-base) var(--ease-out);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: rgba(11, 15, 45, 0.55);
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--color-blue);
+  box-shadow: 0 0 0 3px rgba(59, 91, 255, 0.15);
+  background: #fff;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 130px;
+  line-height: 1.5;
+}
+
+.select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%230B0F2D' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M1 1.5L6 6.5L11 1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+  cursor: pointer;
+}
+
+.inputError {
+  border-color: #E5484D;
+  background: rgba(229, 72, 77, 0.04);
+}
+
+.inputError:focus {
+  border-color: #E5484D;
+  box-shadow: 0 0 0 3px rgba(229, 72, 77, 0.15);
+}
+
+.errorText {
+  font-size: 0.8rem;
+  color: #B42318;
+}
+
+.feedback {
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.feedbackSuccess {
+  background: rgba(59, 91, 255, 0.08);
+  border: 1px solid rgba(59, 91, 255, 0.25);
+  color: var(--text-on-light);
+}
+
+.feedbackError {
+  background: rgba(229, 72, 77, 0.08);
+  border: 1px solid rgba(229, 72, 77, 0.3);
+  color: #8C1D18;
+}
+
+.feedbackDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gradient-brand);
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+.feedbackError .feedbackDot {
+  background: #E5484D;
+}
+
+.submit {
+  width: 100%;
+  margin-top: var(--space-2);
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 960px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-7);
+  }
+
+  .form {
+    padding: var(--space-6);
+  }
+}
+
+@media (max-width: 560px) {
+  .contato {
+    padding-block: var(--space-8);
+  }
+
+  .form {
+    padding: var(--space-5);
+  }
+
+  .fieldRow {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+}
+
+/* ---------- Checkbox de consentimento LGPD ---------- */
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-on-light-muted);
+  cursor: pointer;
+  user-select: none;
+  padding: var(--space-3) 0;
+}
+
+.consent input {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-violet);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.consent a {
+  color: var(--color-violet);
+  text-decoration: underline;
+  text-decoration-color: rgba(122, 58, 237, 0.35);
+  text-underline-offset: 2px;
+}
+
+.consent a:hover {
+  color: var(--color-blue);
+}
+
+.consentError {
+  color: #B42318;
+  font-size: 0.8rem;
+  margin-top: -0.5rem;
+}
+
+/* Indicação de campo opcional (minimização de dados — LGPD) */
+.optional {
+  font-weight: 400;
+  color: var(--text-on-light-muted);
+  font-size: 0.75rem;
+}
+
+/* Foco visível no checkbox de consentimento (acessibilidade) */
+.consent input:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+  border-radius: 3px;
+}

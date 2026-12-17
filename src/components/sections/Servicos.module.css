@@ -1,0 +1,214 @@
+/* =========================================================
+   Serviços — seção com fundo navy e grade assimétrica
+   ========================================================= */
+
+.servicos {
+  position: relative;
+  background: var(--color-navy);
+  padding-block: var(--space-9);
+  overflow: hidden;
+}
+
+/* Blob decorativo suave no canto inferior esquerdo */
+.servicos::before {
+  content: '';
+  position: absolute;
+  bottom: -220px;
+  left: -220px;
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  background: var(--gradient-brand);
+  opacity: 0.05;
+  filter: blur(90px);
+  pointer-events: none;
+}
+
+/* Cabeçalho da seção */
+.header {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin-bottom: var(--space-8);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--color-lavender);
+  margin-bottom: var(--space-4);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: var(--gradient-brand);
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  letter-spacing: var(--ls-tight);
+  line-height: var(--lh-heading);
+  color: var(--text-on-dark);
+}
+
+.titleAccent {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Grade assimétrica de serviços ---------- */
+.grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 0; /* usamos margin/padding internos para o espaçamento */
+  border-top: 1px solid var(--color-navy-border);
+}
+
+/* Cada célula é um <article> */
+.item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-7) var(--space-6);
+  border-bottom: 1px solid var(--color-navy-border);
+  border-right: 1px solid var(--color-navy-border);
+  transition: background-color var(--dur-base) var(--ease-out);
+}
+
+/* Linha de gradiente no topo ao passar o mouse */
+.item::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--gradient-brand);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.item:hover::before {
+  transform: scaleX(1);
+}
+
+.item:hover {
+  background: rgba(241, 236, 255, 0.02);
+}
+
+/* Distribuição das larguras (assimetria) */
+.item:nth-child(1) { grid-column: span 7; }
+.item:nth-child(2) { grid-column: span 5; border-right: none; }
+.item:nth-child(3) { grid-column: span 5; }
+.item:nth-child(4) { grid-column: span 7; border-right: none; }
+
+/* Cabeçalho interno do item: número + ícone */
+.itemHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.number {
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: var(--ls-wide);
+  color: var(--color-lavender);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.item:hover .number {
+  transform: translateX(4px);
+}
+
+.icon {
+  width: 44px;
+  height: 44px;
+  color: var(--color-lavender);
+  flex-shrink: 0;
+  transition:
+    color var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+
+.item:hover .icon {
+  color: var(--color-blue);
+  transform: translateY(-2px);
+}
+
+.icon svg {
+  width: 100%;
+  height: 100%;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Título e descrição */
+.itemTitle {
+  font-family: var(--font-heading);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  color: var(--text-on-dark);
+  margin-top: var(--space-1);
+}
+
+.itemDescription {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-on-dark-muted);
+  max-width: 42ch;
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 960px) {
+  .item:nth-child(1),
+  .item:nth-child(2),
+  .item:nth-child(3),
+  .item:nth-child(4) {
+    grid-column: span 6;
+  }
+
+  /* Restaura a borda direita nas células da esquerda, remove da direita */
+  .item:nth-child(1),
+  .item:nth-child(3) {
+    border-right: 1px solid var(--color-navy-border);
+  }
+}
+
+@media (max-width: 640px) {
+  .servicos {
+    padding-block: var(--space-8);
+  }
+
+  .item:nth-child(1),
+  .item:nth-child(2),
+  .item:nth-child(3),
+  .item:nth-child(4) {
+    grid-column: span 12;
+    border-right: none;
+    padding: var(--space-6) 0;
+  }
+}

@@ -1,0 +1,58 @@
+.gallery {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.viewport {
+  overflow: hidden;
+  cursor: grab;
+}
+
+.viewport:active {
+  cursor: grabbing;
+}
+
+.container {
+  display: flex;
+  touch-action: pan-y pinch-zoom;
+}
+
+.slide {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+.image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(11, 15, 45, 0.7);
+  color: var(--text-on-dark);
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 1px solid var(--color-navy-border);
+  transition: background-color var(--dur-base) var(--ease-out);
+  z-index: 2;
+}
+
+.arrow:hover {
+  background: rgba(11, 15, 45, 0.95);
+}
+
+.arrowPrev { left: 12px; }
+.arrowNext { right: 12px; }

@@ -1,0 +1,237 @@
+/* =========================================================
+   Hero — seção de abertura
+   ========================================================= */
+
+.hero {
+  position: relative;
+  min-height: calc(100vh - var(--header-height));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--color-navy);
+  overflow: hidden;
+  padding-block: var(--space-8);
+}
+
+/* Container interno com grid de 2 colunas */
+.inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--space-8);
+  align-items: center;
+  width: 100%;
+}
+
+/* ---------- Coluna de texto ---------- */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: 620px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--color-lavender);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: var(--gradient-brand);
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: var(--fs-hero);
+  font-weight: 600;
+  letter-spacing: var(--ls-tight);
+  line-height: var(--lh-tight);
+  color: var(--text-on-dark);
+}
+
+/* Destaque em gradiente dentro do título */
+.titleAccent {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  font-size: var(--fs-body-lg);
+  color: var(--text-on-dark-muted);
+  max-width: 52ch;
+}
+
+/* ---------- Botões ---------- */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+}
+
+/* ---------- Coluna gráfica: símbolo N decorativo ---------- */
+.visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 480px;
+}
+
+/* Círculos de órbita em volta do símbolo N */
+.orbit {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--color-navy), var(--color-navy)) padding-box,
+    var(--gradient-brand) border-box;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.orbitOuter {
+  width: 440px;
+  height: 440px;
+  animation: rotate 40s linear infinite;
+}
+
+.orbitInner {
+  width: 300px;
+  height: 300px;
+  opacity: 0.5;
+  animation: rotate 28s linear infinite reverse;
+}
+
+/* Ponto luminoso que percorre a órbita externa */
+.orbitOuter::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-blue);
+  box-shadow: 0 0 16px 2px var(--color-blue);
+}
+
+/* Símbolo N estilizado (decorativo — não é a logo oficial) */
+.nSymbol {
+  position: relative;
+  z-index: 1;
+  width: 200px;
+  height: 220px;
+}
+
+.nSymbol svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* ---------- Faixa inferior: ESTRATÉGIA / DESIGN / TECNOLOGIA ---------- */
+.pillars {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-5);
+  margin-top: var(--space-8);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-navy-border);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--text-on-dark-muted);
+}
+
+.pillar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.pillar:not(:last-child)::after {
+  content: '/';
+  color: var(--color-lavender);
+  opacity: 0.5;
+  margin-left: var(--space-3);
+  font-weight: 400;
+}
+
+/* ---------- Animação suave de rotação ---------- */
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Respeita quem prefere menos animação */
+@media (prefers-reduced-motion: reduce) {
+  .orbitOuter,
+  .orbitInner {
+    animation: none;
+  }
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 960px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-7);
+  }
+
+  .visual {
+    min-height: 360px;
+    order: -1; /* elemento gráfico aparece ACIMA do texto no mobile */
+  }
+
+  .orbitOuter { width: 320px; height: 320px; }
+  .orbitInner { width: 220px; height: 220px; }
+  .nSymbol    { width: 150px; height: 170px; }
+}
+
+@media (max-width: 560px) {
+  .hero {
+    padding-block: var(--space-6);
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pillars {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .pillar:not(:last-child)::after {
+    display: none;
+  }
+
+  .visual {
+    min-height: 280px;
+  }
+
+  .orbitOuter { width: 240px; height: 240px; }
+  .orbitInner { width: 170px; height: 170px; }
+  .nSymbol    { width: 110px; height: 130px; }
+}

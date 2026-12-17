@@ -1,0 +1,113 @@
+/* =========================================================
+   Footer — institucional, fundo navy, divisória superior
+   ========================================================= */
+
+.footer {
+  position: relative;
+  background: var(--color-navy);
+  border-top: 1px solid var(--color-navy-border);
+  padding-block: var(--space-9) var(--space-6);
+  overflow: hidden;
+}
+
+/* Brilho decorativo sutil no topo do footer */
+.footer::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 20%;
+  right: 20%;
+  height: 1px;
+  background: var(--gradient-brand);
+  opacity: 0.6;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: var(--space-8);
+  padding-bottom: var(--space-8);
+  border-bottom: 1px solid var(--color-navy-border);
+}
+
+/* ---------- Coluna da marca ---------- */
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  align-items: flex-start;
+}
+
+.brandSlogan {
+  font-size: var(--fs-body);
+  color: var(--text-on-dark-muted);
+  max-width: 34ch;
+}
+
+/* ---------- Colunas de links ---------- */
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.columnTitle {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--color-lavender);
+}
+
+.linkList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.link {
+  font-size: 0.95rem;
+  color: var(--text-on-dark-muted);
+  transition: color var(--dur-base) var(--ease-out);
+}
+
+.link:hover {
+  color: var(--text-on-dark);
+}
+
+.info {
+  font-size: 0.95rem;
+  color: var(--text-on-dark-muted);
+}
+
+/* ---------- Faixa inferior: direitos ---------- */
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-top: var(--space-6);
+  font-size: var(--fs-small);
+  color: var(--text-on-dark-muted);
+  flex-wrap: wrap;
+}
+
+.bottom strong {
+  color: var(--text-on-dark);
+  font-weight: 500;
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-7);
+  }
+
+  .bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+}

@@ -1,0 +1,131 @@
+/* =========================================================
+   CookieBanner — aviso de consentimento de cookies
+   ========================================================= */
+
+.banner {
+  position: fixed;
+  left: var(--space-5);
+  right: var(--space-5);
+  bottom: var(--space-5);
+  z-index: 150;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  flex-wrap: wrap;
+
+  max-width: 960px;
+  margin-inline: auto;
+  padding: var(--space-4) var(--space-5);
+
+  background: rgba(11, 15, 45, 0.95);
+  color: var(--text-on-dark);
+  border: 1px solid rgba(241, 236, 255, 0.12);
+  border-radius: var(--radius-md);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.7);
+
+  animation: slideUp 400ms var(--ease-out);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.text {
+  flex: 1 1 320px;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--text-on-dark-muted);
+}
+
+.text strong {
+  color: var(--text-on-dark);
+}
+
+.text a {
+  color: var(--color-lavender);
+  text-decoration: underline;
+  text-decoration-color: rgba(183, 148, 246, 0.4);
+  text-underline-offset: 2px;
+}
+
+.text a:hover {
+  color: var(--text-on-dark);
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.button {
+  padding: 0.6rem 1.15rem;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+.accept {
+  color: #fff;
+  background: var(--gradient-brand);
+  border: 1px solid transparent;
+  box-shadow: 0 10px 24px -12px rgba(59, 91, 255, 0.55);
+}
+
+.reject {
+  color: var(--text-on-dark);
+  background: transparent;
+  border: 1px solid rgba(241, 236, 255, 0.25);
+}
+
+.reject:hover {
+  border-color: rgba(241, 236, 255, 0.5);
+  background: rgba(241, 236, 255, 0.06);
+}
+
+@media (max-width: 640px) {
+  .banner {
+    left: var(--space-3);
+    right: var(--space-3);
+    bottom: var(--space-3);
+    padding: var(--space-4);
+  }
+
+  .actions {
+    width: 100%;
+  }
+
+  .button {
+    flex: 1;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner {
+    animation: none;
+  }
+}

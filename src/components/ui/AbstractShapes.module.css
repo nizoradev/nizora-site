@@ -1,0 +1,102 @@
+/* =========================================================
+   AbstractShapes — elementos decorativos abstratos
+   ========================================================= */
+
+.layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* Blob suave com gradiente da marca, desfocado */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--gradient-brand);
+  filter: blur(90px);
+  opacity: 0.35;
+}
+
+.blobOne {
+  width: 520px;
+  height: 520px;
+  top: -140px;
+  right: -160px;
+}
+
+.blobTwo {
+  width: 380px;
+  height: 380px;
+  bottom: -120px;
+  left: -100px;
+  opacity: 0.25;
+}
+
+/* Órbita: círculo fino com gradiente sutil */
+.orbit {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--color-navy), var(--color-navy)) padding-box,
+    var(--gradient-brand) border-box;
+  opacity: 0.25;
+}
+
+.orbitLarge {
+  width: 640px;
+  height: 640px;
+  top: 50%;
+  right: -220px;
+  transform: translateY(-50%);
+}
+
+.orbitSmall {
+  width: 360px;
+  height: 360px;
+  top: 50%;
+  right: -80px;
+  transform: translateY(-50%);
+  opacity: 0.35;
+}
+
+/* Linha fina diagonal */
+.line {
+  position: absolute;
+  width: 1px;
+  height: 420px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(183, 148, 246, 0.45),
+    transparent
+  );
+  transform: rotate(18deg);
+}
+
+.lineOne {
+  top: 10%;
+  right: 22%;
+}
+
+.lineTwo {
+  top: 40%;
+  right: 40%;
+  height: 300px;
+  opacity: 0.6;
+}
+
+/* Em telas pequenas, esconde elementos pesados para não poluir */
+@media (max-width: 768px) {
+  .orbitLarge {
+    display: none;
+  }
+  .blobOne {
+    width: 320px;
+    height: 320px;
+    top: -100px;
+    right: -100px;
+  }
+}

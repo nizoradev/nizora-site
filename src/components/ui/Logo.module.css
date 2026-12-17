@@ -1,0 +1,44 @@
+/* =========================================================
+   Logo — exibe public/images/logo-nizora.png
+   ========================================================= */
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--text-on-dark);
+  transition: opacity var(--dur-base) var(--ease-out);
+  /* Evita que a imagem seja esticada se o container mudar */
+  line-height: 0;
+}
+
+.logo:hover {
+  opacity: 0.88;
+}
+
+.logoImage {
+  width: auto;
+  object-fit: contain;
+  /* Deixa o navegador preservar a proporção real do PNG */
+  height: auto;
+}
+
+/* ---------- Variante Header ---------- */
+.headerLogo .logoImage {
+  height: 54px;      /* era 40px — mais presença */
+  max-width: 220px;  /* trava de segurança para logos muito largas */
+}
+
+/* ---------- Variante Footer ---------- */
+.footerLogo .logoImage {
+  height: 68px;      /* era 56px */
+  max-width: 280px;
+}
+
+/* Em telas muito pequenas, reduzimos um pouco para caber com o hamburguer */
+@media (max-width: 480px) {
+  .headerLogo .logoImage {
+    height: 44px;
+    max-width: 170px;
+  }
+}

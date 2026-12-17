@@ -1,0 +1,371 @@
+/* =========================================================
+   Login Admin — fundo Lilac White, cartão centralizado
+   ========================================================= */
+
+.page {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--color-lilac-white);
+  color: var(--text-on-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  overflow-y: auto;
+}
+
+/* Faixa fina em gradiente no topo (mesma do dashboard) */
+.page::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-brand);
+  z-index: 201;
+}
+
+/* Blob decorativo superior direito */
+.page::after {
+  content: '';
+  position: fixed;
+  top: -220px;
+  right: -220px;
+  width: 620px;
+  height: 620px;
+  border-radius: 50%;
+  background: var(--gradient-brand);
+  opacity: 0.07;
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: 200;
+}
+
+/* Segundo blob (inferior esquerdo) para dar profundidade */
+.blobLeft {
+  position: fixed;
+  bottom: -200px;
+  left: -200px;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: var(--gradient-brand);
+  opacity: 0.05;
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: 200;
+}
+
+/* ---------- Cartão ---------- */
+.card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  padding: var(--space-7) var(--space-6);
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid var(--color-dark-border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 30px 60px -40px rgba(11, 15, 45, 0.35);
+}
+
+/* Faixa de gradiente no topo do cartão */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: var(--space-6);
+  right: var(--space-6);
+  height: 2px;
+  background: var(--gradient-brand);
+  border-radius: 2px;
+}
+
+/* ---------- Cabeçalho do cartão ---------- */
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--color-violet);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 22px;
+  height: 1px;
+  background: var(--gradient-brand);
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 3vw, 1.95rem);
+  font-weight: 600;
+  letter-spacing: var(--ls-tight);
+  line-height: 1.15;
+  color: var(--text-on-light);
+}
+
+.titleAccent {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-on-light-muted);
+  margin-top: var(--space-1);
+}
+
+/* ---------- Campos ---------- */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.label {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--text-on-light);
+}
+
+.inputWrap {
+  position: relative;
+}
+
+.inputIcon {
+  position: absolute;
+  left: 0.95rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: var(--text-on-light-muted);
+  pointer-events: none;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: color var(--dur-base) var(--ease-out);
+}
+
+.input {
+  width: 100%;
+  padding: 0.85rem 1rem 0.85rem 2.6rem;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  color: var(--text-on-light);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--color-dark-border);
+  border-radius: var(--radius-sm);
+  transition:
+    border-color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out),
+    background-color var(--dur-base) var(--ease-out);
+}
+
+/* Campo de senha tem espaço extra à direita para o botão de olho */
+.inputPassword {
+  padding-right: 2.75rem;
+}
+
+.input::placeholder {
+  color: rgba(11, 15, 45, 0.38);
+}
+
+.input:focus {
+  outline: none;
+  background: #fff;
+  border-color: var(--color-blue);
+  box-shadow: 0 0 0 3px rgba(59, 91, 255, 0.14);
+}
+
+.input:focus + .inputIcon,
+.inputWrap:focus-within .inputIcon {
+  color: var(--color-violet);
+}
+
+.inputError {
+  border-color: #E5484D;
+  background: rgba(229, 72, 77, 0.04);
+}
+
+.inputError:focus {
+  border-color: #E5484D;
+  box-shadow: 0 0 0 3px rgba(229, 72, 77, 0.15);
+}
+
+/* Botão "mostrar senha" (olho) */
+.togglePassword {
+  position: absolute;
+  right: 0.6rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--text-on-light-muted);
+  cursor: pointer;
+  transition:
+    color var(--dur-base) var(--ease-out),
+    background-color var(--dur-base) var(--ease-out);
+}
+
+.togglePassword:hover {
+  color: var(--color-violet);
+  background: rgba(122, 58, 237, 0.08);
+}
+
+.togglePassword svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Feedback de erro ---------- */
+.errorBox {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: rgba(229, 72, 77, 0.08);
+  border: 1px solid rgba(229, 72, 77, 0.3);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #8C1D18;
+}
+
+.errorDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #E5484D;
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+
+/* ---------- Botão de entrar ---------- */
+.submit {
+  width: 100%;
+  margin-top: var(--space-2);
+  padding: 0.95rem 1.5rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #fff;
+  background: var(--gradient-brand);
+  background-size: 160% 160%;
+  background-position: 0% 50%;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 12px 30px -12px rgba(59, 91, 255, 0.55);
+  transition:
+    background-position var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.submit:hover:not(:disabled) {
+  background-position: 100% 50%;
+  box-shadow: 0 18px 40px -14px rgba(122, 58, 237, 0.65);
+  transform: translateY(-1px);
+}
+
+.submit:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ---------- Rodapé do cartão ---------- */
+.footerNote {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-dark-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: 0.78rem;
+  color: var(--text-on-light-muted);
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--color-violet);
+  font-weight: 500;
+  transition: color var(--dur-base) var(--ease-out);
+}
+
+.backLink:hover {
+  color: var(--color-blue);
+}
+
+.backLink svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 480px) {
+  .page {
+    padding: var(--space-4);
+  }
+
+  .card {
+    padding: var(--space-6) var(--space-5);
+  }
+
+  .footerNote {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+}
